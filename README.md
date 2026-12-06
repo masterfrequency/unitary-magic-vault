@@ -10,7 +10,7 @@
 ![Platform: Linux](https://img.shields.io/badge/platform-Linux-17242b.svg)
 ![Interface: GTK4](https://img.shields.io/badge/interface-GTK4-17242b.svg)
 
-[Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Use](#use) · [Security](#security-notes) · [License](#license)
+[Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [Downloads](#downloads) · [Install](#install) · [Use](#use) · [Security](#security-notes) · [License](#license)
 
 ## Overview
 
@@ -33,6 +33,17 @@ The screenshots below are supplied by the project owner. The “Vault sealed” 
   <img src="assets/screenshots/vault-sealed-redacted.jpg" width="29%" alt="Vault sealed dialog with credentials redacted">
   <img src="assets/screenshots/brand-poster.jpg" width="29%" alt="Unitary Magic Vault poster by PhonkAlphabet">
 </p>
+
+## Downloads
+
+The project-owner-supplied binaries are available from the [GitHub Release](https://github.com/masterfrequency/unitary-magic-vault/releases/tag/downloads-2026-12-06):
+
+- [Windows x64 executable](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault.exe)
+- [Android APK](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault-v1.apk)
+- [Debian package, version 1.2.0](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/unitary-magic-vault_1.2.0_all.deb)
+- [SHA-256 checksums](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/SHA256SUMS.txt)
+
+These are supplied prebuilt artifacts, not builds produced from this repository commit. The EXE and APK were not executed, and the binaries have not been independently security-audited. Verify the checksums and use them only if you trust their source.
 
 ## Install
 
@@ -73,11 +84,11 @@ Keep the original credential safe. Verify that restoration works before deleting
 
 ## Repository contents
 
-This repository contains the Python source, Linux desktop metadata, artwork, screenshots, dependency note, and declared license. Prebuilt `.deb`, `.exe`, and `.apk` files from the share link are not included.
+The source tree contains the Python application, Linux desktop metadata, artwork, screenshots, dependency note, and declared license. Prebuilt `.deb`, `.exe`, and `.apk` downloads are attached to the GitHub Release rather than committed to the source tree.
 
 ## Credits
 
-Created by **PhonkAlphabet**. The landscape promotional artwork at the top is the image supplied through Filebin. The app screenshots and portrait poster were supplied in this conversation; the screenshot that displayed credentials is published only as a redacted copy.
+Created by **PhonkAlphabet**. The landscape promotional artwork at the top came from the supplied Filebin share. The app screenshots and portrait poster were supplied by the project owner; the screenshot that displayed credentials is published only as a redacted copy.
 
 ## License
 
