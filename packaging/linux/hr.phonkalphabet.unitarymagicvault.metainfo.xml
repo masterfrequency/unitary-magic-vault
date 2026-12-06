@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>hr.phonkalphabet.unitarymagicvault</id>
+  <name>Unitary Magic Vault</name>
+  <summary>Dual-slot authenticated file vault</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <description>
+    <p>Convert files to UAX2 vaults and restore either the preserved original or a generated decoy using independent credentials.</p>
+  </description>
+  <launchable type="desktop-id">unitary-magic-vault.desktop</launchable>
+  <provides><binary>unitary-magic-vault</binary></provides>
+  <releases><release version="1.2.0" date="2026-10-06"/></releases>
+</component>

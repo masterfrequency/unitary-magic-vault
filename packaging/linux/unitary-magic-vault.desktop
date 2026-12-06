@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Unitary Magic Vault
+Comment=Convert and revert authenticated UAX2 vaults
+Exec=unitary-magic-vault
+Icon=unitary-magic-vault
+Terminal=false
+Categories=Utility;Security;
+Keywords=encryption;vault;privacy;uax;decoy;
+StartupNotify=true

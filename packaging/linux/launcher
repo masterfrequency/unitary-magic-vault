@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python3 /usr/lib/unitary-magic-vault/unitary_magic_vault_v1_2.py gui "$@"
