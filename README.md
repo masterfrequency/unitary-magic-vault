@@ -14,7 +14,7 @@ Turn a file into a local vault: use the original credential to recover your file
 
 <p align="center"><img src="assets/preview.png" width="760" alt="Unitary Magic Vault artwork supplied via Filebin"></p>
 
-> **Your files stay on your device in the inspected Linux source workflow.** The public source snapshot is Python/GTK4 for Linux; Windows and Android downloads are supplied prebuilt artifacts and have not been independently tested here.
+> **Your files stay on your device in the inspected Linux source workflow.** The public source snapshot is Python/GTK4 for Linux. The project owner reports that the Android APK was tested and is fully working; this source review did not independently execute the APK or Windows EXE.
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-22c7d6.svg)](LICENSE)
 ![Downloads: Windows, Android, Linux](https://img.shields.io/badge/downloads-Windows%20%7C%20Android%20%7C%20Linux-17242b.svg)
@@ -62,7 +62,7 @@ UAX adds a file-protection workflow that compression alone does not provide. The
 The EXE, APK, DEB, and checksum manifest are committed directly to the default branch in [`downloads/`](https://github.com/masterfrequency/unitary-magic-vault/tree/main/downloads). They are also attached to the [GitHub Release](https://github.com/masterfrequency/unitary-magic-vault/releases/tag/downloads-2026-12-06).
 
 - **Windows x64:** [UnitaryMagicVault.exe](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault.exe)
-- **Android:** [UnitaryMagicVault-v1.apk](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault-v1.apk). Its internal app version has not been independently verified.
+- **Android:** [UnitaryMagicVault-v1.apk](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault-v1.apk). Project-owner tested and reported fully working; its internal app version has not been independently verified here.
 - **Debian/Ubuntu:** [unitary-magic-vault 1.2.0 `.deb`](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/unitary-magic-vault_1.2.0_all.deb)
 - **Checksums:** [SHA256SUMS.txt](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/SHA256SUMS.txt)
 - **Source:** [browse `main`](https://github.com/masterfrequency/unitary-magic-vault/tree/main)
@@ -116,7 +116,7 @@ Checks run on **2026-12-06** in a Linux sandbox using **Python 3.12.3** and **cr
 
 This was a focused source review, not a formal audit or proof. No direct misuse was identified in the reviewed ChaCha20-Poly1305 path: the source creates a fresh salt and nonce per slot and authenticates the slot body with format/signature/length associated data. That finding does **not** establish that the entire application or format is flawless.
 
-The GTK4 GUI was not launched, the DEB was not installed, and the EXE and APK were not executed. No large-file benchmark, systematic fuzzing, or independent cryptographic audit was performed.
+The GTK4 GUI was not launched, the DEB was not installed, and I did not execute the EXE or APK during this review. The project owner reports that the APK was tested and is fully working. No large-file benchmark, systematic fuzzing, or independent cryptographic audit was performed.
 
 ## Security and limitations
 
