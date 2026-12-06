@@ -21,6 +21,7 @@ CLI open: python3 unitary_magic_vault_v1_2.py unseal secret.uax secret.pdf
 from __future__ import annotations
 import argparse, getpass, hashlib, math, os, re, secrets, struct, sys, unicodedata, json
 from pathlib import Path
+import tempfile
 
 try:
     from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
@@ -217,6 +218,8 @@ _ARMOR_BYTES = frozenset(b"123456789X")
 
 
 def maybe_unarmor(data: bytes) -> bytes:
+    if len(data) > MAX_ARMOR * 4:
+        return data
     compact = b"".join(data.split())
     if compact and all(b in _ARMOR_BYTES for b in compact):
         return numeral_to_bytes(compact.decode("ascii"))
@@ -305,7 +308,7 @@ def check_decoy_password(password: str, real: str) -> None:
     # its independent >=160-bit key policy.
     if len(password) < 8 or classify(password)[0] != "text":
         raise ValueError("decoy key must be at least 8 ordinary-text characters")
-    if secrets.compare_digest(to_secret(password), to_secret(real)):
+    if secrets.compare_digest(to_secret(password).encode("utf-8"), to_secret(real).encode("utf-8")):
         raise ValueError("decoy password must differ from the real one")
 
 
@@ -867,21 +870,41 @@ def _read_password_file(path: Path) -> str:
     return path.read_text(encoding="utf-8").rstrip("\r\n")
 
 
+def _temporary_output(path: Path):
+    fd, name = tempfile.mkstemp(
+        prefix=".uax-", suffix=".partial", dir=path.parent
+    )
+    return Path(name), os.fdopen(fd, "wb")
+
+
+def _publish_output(temporary: Path, path: Path, overwrite: bool) -> None:
+    if overwrite:
+        os.replace(temporary, path)
+        return
+    try:
+        if os.name == "posix":
+            os.link(temporary, path)
+            temporary.unlink()
+        else:
+            os.rename(temporary, path)
+    except FileExistsError:
+        raise FileExistsError(f"refusing to overwrite {path}; use --overwrite") from None
+
+
 def _write_new(path: Path, data: bytes, overwrite: bool = False) -> None:
     if path.exists() and not overwrite:
         raise FileExistsError(f"refusing to overwrite {path}; use --overwrite")
-    temporary = path.with_name(path.name + ".partial")
+    temporary, handle = _temporary_output(path)
     try:
-        with temporary.open("wb") as handle:
+        with handle:
             if os.name == "posix":
-                os.chmod(temporary, 0o600)
+                os.fchmod(handle.fileno(), 0o600)
             handle.write(data)
             handle.flush()
             os.fsync(handle.fileno())
-        temporary.replace(path)
+        _publish_output(temporary, path, overwrite)
     finally:
-        if temporary.exists():
-            temporary.unlink()
+        temporary.unlink(missing_ok=True)
 
 
 def _write_generated(path: Path, descriptor: dict, overwrite: bool = False) -> None:
@@ -897,11 +920,11 @@ def _write_generated(path: Path, descriptor: dict, overwrite: bool = False) -> N
         raise ValueError("invalid generated decoy seed") from error
     if len(seed) != 32:
         raise ValueError("invalid generated decoy seed")
-    temporary = path.with_name(path.name + ".partial")
+    temporary, handle = _temporary_output(path)
     try:
-        with temporary.open("wb") as handle:
+        with handle:
             if os.name == "posix":
-                os.chmod(temporary, 0o600)
+                os.fchmod(handle.fileno(), 0o600)
             remaining, counter = target, 1
             while remaining:
                 block = hashlib.blake2b(counter.to_bytes(8, "big"), key=seed, digest_size=64, person=b"UAX2-decoy-PRG").digest()
@@ -911,10 +934,9 @@ def _write_generated(path: Path, descriptor: dict, overwrite: bool = False) -> N
                 counter += 1
             handle.flush()
             os.fsync(handle.fileno())
-        temporary.replace(path)
+        _publish_output(temporary, path, overwrite)
     finally:
-        if temporary.exists():
-            temporary.unlink()
+        temporary.unlink(missing_ok=True)
 
 
 # ── GUI ──────────────────────────────────────────────────────────────────────────
@@ -1550,6 +1572,7 @@ def selftest() -> None:
 
         assert classify(key)[0] == "magic" and classify(key)[1] >= MIN_BITS
         assert classify(mixed_key)[0] == "mixed"
+        check_decoy_password(decoy_pw, mixed_key)
 
         # UAX round-trip
         plaintext = b"The quick brown fox jumps over the lazy dog." * 100
@@ -1565,6 +1588,7 @@ def selftest() -> None:
         hdr, v2 = uax_unpack(uax)
         assert hdr == {}
         assert v2 == vault
+        assert maybe_unarmor(armor(uax).encode("ascii")) == uax
 
         # Encrypted metadata is visible only after the correct slot opens.
         wrapped = inner_pack(plaintext, "test.bin", "real")
@@ -1593,6 +1617,28 @@ def selftest() -> None:
         for index in range(0, len(single_slot), max(1, len(single_slot) // 31)):
             damaged = bytearray(single_slot); damaged[index] ^= 1
             assert raises(unseal, bytes(damaged), key)
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            root = Path(temp_dir)
+            victim = root / "victim.bin"
+            victim.write_bytes(b"must remain unchanged")
+            output = root / "sealed.bin"
+            decoy_output = root / "generated.bin"
+            if os.name == "posix":
+                output.with_name(output.name + ".partial").symlink_to(victim)
+                decoy_output.with_name(decoy_output.name + ".partial").symlink_to(victim)
+            _write_new(output, b"safe output")
+            descriptor, _ = inner_unpack(inner_pack_generated("decoy.bin", 64), expand=False)
+            _write_generated(decoy_output, descriptor)
+            assert victim.read_bytes() == b"must remain unchanged"
+            assert not output.is_symlink() and output.read_bytes() == b"safe output"
+            assert not decoy_output.is_symlink() and decoy_output.stat().st_size == 64
+            try:
+                _write_new(output, b"must not overwrite")
+            except FileExistsError:
+                pass
+            else:
+                raise AssertionError("writer overwrote an existing destination")
 
         print(f"All self-tests passed. Signed: {SIGNATURE}")
     finally:
