@@ -2,54 +2,82 @@
 
 **Unitary Magic Vault v1.2.0** is a local Linux desktop and command-line application by **PhonkAlphabet**. It creates `.uax` vaults that can yield the preserved original or a generated decoy when opened with the corresponding credential.
 
-![Unitary Magic Vault artwork](assets/preview.png)
+<p align="center"><img src="assets/preview.png" width="760" alt="Unitary Magic Vault promotional artwork supplied via Filebin"></p>
+
+**Local-first file vault for Linux** · Python 3.10+ · GTK4 · AGPL-3.0-or-later
+
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-22c7d6.svg)](LICENSE)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-17242b.svg)
+![Interface: GTK4](https://img.shields.io/badge/interface-GTK4-17242b.svg)
+
+[Overview](#overview) · [Features](#features) · [Screenshots](#screenshots) · [Install](#install) · [Use](#use) · [Security](#security-notes) · [License](#license)
+
+## Overview
+
+Unitary Magic Vault creates a `.uax` container with separate credentials for the preserved original and a generated decoy output. It includes a GTK4 desktop interface and command-line tools. The supplied application source has no cloud-upload feature.
 
 ## Features
 
-- Convert a file into a UAX vault and restore it with either of two separate credentials.
-- Authenticated encryption, protected filename and file metadata, and restoration integrity checks.
-- Automatic original and decoy credential generation.
-- A generated random-looking decoy output, streamed to disk with a 512 MiB safety ceiling.
-- Compression, zero-run handling, and a bijective `1–9, X` index encoding.
-- GTK4 graphical interface and command-line operations.
-- Designed for local use; the supplied application source has no cloud-upload feature.
+- Authenticated encryption and encrypted file metadata.
+- Separate original and decoy slots, with automatically generated credentials in the GUI workflow.
+- Generated random-looking decoy output written as a stream, with a 512 MiB safety ceiling.
+- Compression, zero-run handling, integrity checks, and a bijective `1–9, X` index encoding.
+- Linux desktop integration plus CLI commands for sealing, opening, key generation, and strength classification.
 
-A decoy credential is not a guarantee of plausible deniability against forensic analysis or coercion. The software and its custom vault format have not been independently security-audited. Do not rely on it for high-risk use without an expert review. Keep the original credential safe, and verify a successful restore before deleting the source file or any backup.
+## Screenshots
 
-## Run on Debian or Ubuntu
+The screenshots below are supplied by the project owner. The “Vault sealed” image has both credential fields redacted before publication.
 
-Install the system GUI dependencies and Python:
+<p align="center">
+  <img src="assets/screenshots/converter-screen.jpg" width="29%" alt="Unitary Magic Vault convert screen">
+  <img src="assets/screenshots/vault-sealed-redacted.jpg" width="29%" alt="Vault sealed dialog with credentials redacted">
+  <img src="assets/screenshots/brand-poster.jpg" width="29%" alt="Unitary Magic Vault poster by PhonkAlphabet">
+</p>
+
+## Install
+
+On Debian or Ubuntu, install the system GUI dependencies:
 
 ```sh
 sudo apt update
 sudo apt install python3 python3-gi gir1.2-gtk-4.0 python3-cryptography
 ```
 
-The Python source documents `cryptography>=44`; where the distribution package is older, install the version in `requirements.txt` in an environment appropriate for your system's GTK/PyGObject bindings. Launch the graphical interface with:
+The source documents `cryptography>=44`; if your distribution package is older, install the requirement in an environment compatible with your GTK/PyGObject bindings. Start the graphical interface from the repository root:
 
 ```sh
 python3 unitary_magic_vault_v1_2.py gui
 ```
 
-## Command-line examples
+## Use
 
-Generate an automatic credential pair while creating a `.uax` vault:
+Generate a credential pair and create a `.uax` vault:
 
 ```sh
 python3 unitary_magic_vault_v1_2.py seal document.pdf document.uax --auto-keygen
 ```
 
-The program prints both credentials; store them securely and keep track of which one opens the original. Open the vault and enter either credential when prompted:
+The program prints both credentials. Save them securely and label which opens the original. To open the vault, run:
 
 ```sh
 python3 unitary_magic_vault_v1_2.py unseal document.uax restored-file
 ```
 
-Other available commands include `keygen`, `strength`, and `selftest`. Use `--help` on a command for its options.
+Enter either credential when prompted. The original credential restores the original file; the decoy credential produces the generated decoy output. Additional commands include `keygen`, `strength`, and `selftest`. Use `--help` for command options.
+
+## Security notes
+
+The source uses authenticated encryption and password-based key derivation. The custom vault format and application have **not** been independently security-audited. A decoy output does not guarantee plausible deniability against forensic analysis or coercion, and no encryption can be promised to be unbreakable.
+
+Keep the original credential safe. Verify that restoration works before deleting the source file or its backup. Do not use the application for high-risk data without an expert security review.
 
 ## Repository contents
 
-The repository contains the Python application source, Linux desktop metadata, artwork, and the declared license. Prebuilt `.deb`, `.exe`, and `.apk` files from the share link are intentionally not included in this source repository.
+This repository contains the Python source, Linux desktop metadata, artwork, screenshots, dependency note, and declared license. Prebuilt `.deb`, `.exe`, and `.apk` files from the share link are not included.
+
+## Credits
+
+Created by **PhonkAlphabet**. The landscape promotional artwork at the top is the image supplied through Filebin. The app screenshots and portrait poster were supplied in this conversation; the screenshot that displayed credentials is published only as a redacted copy.
 
 ## License
 
