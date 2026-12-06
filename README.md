@@ -3,12 +3,12 @@
 **A local-first file vault with downloads for Windows, Android, and Debian/Linux.** Seal a file into one `.uax` vault. Use one credential to restore the original and a separate credential to produce a decoy.
 
 <p align="center">
-  <a href="https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault.exe"><img alt="Download Windows x64 EXE" src="https://img.shields.io/badge/Download-Windows%20x64%20EXE-0078D4?logo=windows&logoColor=white"></a>
-  <a href="https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault-v1.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?logo=android&logoColor=white"></a>
-  <a href="https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/unitary-magic-vault_1.2.0_all.deb"><img alt="Download Debian DEB" src="https://img.shields.io/badge/Download-Debian%20DEB-A81D33?logo=debian&logoColor=white"></a>
+  <a href="https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault.exe"><img alt="Download Windows x64 EXE" src="https://img.shields.io/badge/Download-Windows%20x64%20EXE-0078D4?logo=windows&logoColor=white"></a>
+  <a href="https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault-v1.apk"><img alt="Download Android APK" src="https://img.shields.io/badge/Download-Android%20APK-3DDC84?logo=android&logoColor=white"></a>
+  <a href="https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/unitary-magic-vault_1.2.0_all.deb"><img alt="Download Debian DEB" src="https://img.shields.io/badge/Download-Debian%20DEB-A81D33?logo=debian&logoColor=white"></a>
 </p>
 
-**Direct downloads:** [Windows x64 EXE](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault.exe) · [Android APK](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault-v1.apk) · [Debian/Ubuntu DEB 1.2.0](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/unitary-magic-vault_1.2.0_all.deb) · [All downloads and checksums](https://github.com/masterfrequency/unitary-magic-vault/releases/tag/downloads-2026-12-06)
+**Direct downloads from `main`:** [Windows x64 EXE](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault.exe) · [Android APK](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault-v1.apk) · [Debian/Ubuntu DEB 1.2.0](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/unitary-magic-vault_1.2.0_all.deb) · [Browse files in `main`](https://github.com/masterfrequency/unitary-magic-vault/tree/main/downloads)
 
 <p align="center"><img src="assets/preview.png" width="760" alt="Unitary Magic Vault artwork supplied via Filebin"></p>
 
@@ -48,22 +48,22 @@ UAX is not claimed to compress faster or smaller than zlib; results depend on th
 
 ## Screenshots
 
-The screenshots below were supplied by the project owner. Both credential fields in the “Vault sealed” screenshot are fully redacted in the published copy.
+The screenshots below were supplied by the project owner. The “Vault sealed” screenshot shows disposable demo credentials only; never reuse them for a real vault.
 
 <p align="center">
   <img src="assets/screenshots/converter-screen.jpg" width="29%" alt="Convert screen in Unitary Magic Vault">
-  <img src="assets/screenshots/vault-sealed-redacted.jpg" width="29%" alt="Vault sealed screen with both credentials redacted">
+  <img src="assets/screenshots/vault-sealed.jpg" width="29%" alt="Vault sealed screen displaying disposable demo credentials">
   <img src="assets/screenshots/brand-poster.jpg" width="29%" alt="Unitary Magic Vault poster by PhonkAlphabet">
 </p>
 
 ## Downloads
 
-Choose a platform above or use the [release page](https://github.com/masterfrequency/unitary-magic-vault/releases/tag/downloads-2026-12-06), which also provides SHA-256 checksums.
+The platform files are committed directly on the default branch in the [`downloads/` folder](https://github.com/masterfrequency/unitary-magic-vault/tree/main/downloads). The same files are also available from the [GitHub Release](https://github.com/masterfrequency/unitary-magic-vault/releases/tag/downloads-2026-12-06).
 
-- **Windows x64:** [UnitaryMagicVault.exe](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault.exe)
-- **Android:** [UnitaryMagicVault-v1.apk](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/UnitaryMagicVault-v1.apk). The internal app version has not been independently verified.
-- **Debian/Ubuntu:** [unitary-magic-vault 1.2.0 `.deb`](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/unitary-magic-vault_1.2.0_all.deb)
-- **Checksums:** [SHA256SUMS.txt](https://github.com/masterfrequency/unitary-magic-vault/releases/download/downloads-2026-12-06/SHA256SUMS.txt)
+- **Windows x64:** [UnitaryMagicVault.exe](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault.exe)
+- **Android:** [UnitaryMagicVault-v1.apk](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/UnitaryMagicVault-v1.apk). The internal app version has not been independently verified.
+- **Debian/Ubuntu:** [unitary-magic-vault 1.2.0 `.deb`](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/unitary-magic-vault_1.2.0_all.deb)
+- **Checksums:** [SHA256SUMS.txt](https://raw.githubusercontent.com/masterfrequency/unitary-magic-vault/main/downloads/SHA256SUMS.txt)
 - **Source:** [browse the repository](https://github.com/masterfrequency/unitary-magic-vault/tree/main)
 
 The EXE, APK, and DEB are supplied builds, not builds reproduced from this repository commit. The EXE and APK were not run or independently security-audited. A matching checksum confirms the downloaded file matches this release; it does not certify that a file is safe.
@@ -100,7 +100,7 @@ Keep the original credential safe. Test restoration and verify the output before
 
 ## Project contents and build provenance
 
-The repository includes the Python/GTK4 Linux source, Linux desktop metadata, artwork, screenshots, and license. Windows and Android downloads are supplied prebuilt artifacts and have not been reproduced from this source snapshot. Debian package metadata identifies version 1.2.0; the Android APK's internal version has not been independently verified.
+The repository includes the Python/GTK4 Linux source, Linux desktop metadata, artwork, screenshots, and a `downloads/` folder containing the EXE, APK, DEB, and checksum manifest directly on `main`. The same binaries are attached to the GitHub Release. The Windows and Android artifacts are supplied prebuilt files, not builds reproduced from this source snapshot. Debian package metadata identifies version 1.2.0; the Android APK's internal version has not been independently verified.
 
 ## License
 

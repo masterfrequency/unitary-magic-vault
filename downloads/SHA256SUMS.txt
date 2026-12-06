@@ -1,0 +1,3 @@
+257ea4650c26724f54bfb0c680acd29dd1fcdad72c90620a064252b5ea2fa7e4  UnitaryMagicVault.exe
+94291eaf73ccdf777c074b003267ec9bee6d2ce79709be152aa3eeeb3a6a2311  UnitaryMagicVault-v1.apk
+ddcb30b3f4d39ddaf8b2f179f8b7e0acd40ee466a7db17d0b6e3e5c63f45cb97  unitary-magic-vault_1.2.0_all.deb
