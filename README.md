@@ -18,7 +18,7 @@
 ![Downloads: Windows, Android, Linux](https://img.shields.io/badge/downloads-Windows%20%7C%20Android%20%7C%20Linux-17242b.svg)
 ![Linux source: GTK4](https://img.shields.io/badge/Linux%20source-GTK4-17242b.svg)
 
-[How it compares](#what-uax-adds-beyond-compression) · [Features](#features) · [Screenshots](#screenshots) · [Downloads](#downloads) · [Linux source](#run-the-linux-source) · [Security](#security-and-limitations) · [License](#license)
+[How it compares](#what-uax-adds-beyond-compression) · [Features](#features) · [Screenshots](#screenshots) · [Downloads](#downloads) · [Linux source](#run-the-linux-source) · [Test results](#test-results-linux-source) · [Security](#security-and-limitations) · [License](#license)
 
 ## What UAX adds beyond compression
 
@@ -91,6 +91,18 @@ python3 unitary_magic_vault_v1_2.py unseal document.uax restored-file
 ```
 
 The seal command prints both credentials. Save them securely and note which one restores the original. Other commands include `keygen`, `strength`, and `selftest`.
+
+## Test results (Linux source)
+
+Tests run on **2026-12-06** in a Linux sandbox with **Python 3.12.3** and **cryptography 51.0.1** installed in a disposable virtual environment.
+
+- **PASS — Syntax:** `python -m py_compile unitary_magic_vault_v1_2.py`.
+- **PASS — Built-in self-test:** key generation, original/decoy recovery, UAX pack/unpack, encrypted metadata handling, legacy UVX6 slot compatibility, hostile-length rejection, and sampled ciphertext-mutation rejection. The self-test deliberately lowers its KDF parameters, so it is a functional check—not a KDF performance or strength benchmark.
+- **PASS — CLI round-trip:** sealed a small binary test file with UAX metadata and a decoy slot; opening with each generated credential reproduced its corresponding original or decoy file byte-for-byte.
+- **PASS — Failure handling:** a wrong credential and a one-byte-modified vault were rejected, and neither attempt created an output file.
+- **Password-file handling:** the CLI rejects password files readable by other users. Restrict test/production key files (for example, `chmod 600 keyfile`).
+
+This testing covered the Linux Python source only. The GTK4 GUI and Debian package were not run or installed; the Windows EXE and Android APK were not executed. These checks are not an independent security audit, and the small test inputs say nothing about speed or large-file behavior.
 
 ## Security and limitations
 
